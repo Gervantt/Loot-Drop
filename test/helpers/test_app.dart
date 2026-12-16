@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lootdrop/app.dart';
 import 'package:lootdrop/repositories/deals_repository.dart';
@@ -15,7 +16,13 @@ Future<void> pumpLootDrop(
   FakeBackend backend, {
   Map<String, Object> prefs = const {},
   bool isDark = true,
+  Size size = const Size(360, 800),
 }) async {
+  // Phone-sized logical screen (1 px = 1 dp), like the design screenshots.
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+
   SharedPreferences.setMockInitialValues(prefs);
   final storage = LocalStorage(await SharedPreferences.getInstance());
   final dealsRepository = DealsRepository(

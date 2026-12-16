@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../blocs/deals/deals_bloc.dart';
+import '../core/routing/app_router.dart';
 import '../core/theme/app_tokens.dart';
 import '../models/deal.dart';
 import '../widgets/deal_card.dart';
 import '../widgets/empty_view.dart';
 import '../widgets/error_view.dart';
+import '../widgets/fill_remaining_sliver.dart';
 import '../widgets/offline_banner.dart';
 import '../widgets/skeleton_card.dart';
 
@@ -64,15 +66,13 @@ class _DealsScreenState extends State<DealsScreen> {
                     builder: (context, state) => switch (state) {
                       DealsLoading() => _SkeletonList(margin: margin, columns: columns),
                       DealsLoaded() => _DealsList(state: state, margin: margin, columns: columns),
-                      DealsError(:final message) => SliverFillRemaining(
-                        hasScrollBody: false,
+                      DealsError(:final message) => FillRemainingSliver(
                         child: ErrorView(
                           message: message,
                           onRetry: () => context.read<DealsBloc>().add(const DealsRetryPressed()),
                         ),
                       ),
-                      DealsEmpty() => const SliverFillRemaining(
-                        hasScrollBody: false,
+                      DealsEmpty() => const FillRemainingSliver(
                         child: EmptyView(
                           icon: Icons.search_off,
                           title: 'No deals found',
@@ -171,7 +171,10 @@ class _DealsList extends StatelessWidget {
             itemBuilder: (context, row) {
               final start = row * columns;
               final end = (start + columns).clamp(0, deals.length);
-              return _Row(columns: columns, children: [for (final d in deals.sublist(start, end)) _card(d)]);
+              return _Row(
+                columns: columns,
+                children: [for (final d in deals.sublist(start, end)) _card(context, d)],
+              );
             },
           ),
           SliverToBoxAdapter(child: _LoadMoreFooter(state: state)),
@@ -180,7 +183,8 @@ class _DealsList extends StatelessWidget {
     );
   }
 
-  Widget _card(Deal deal) => DealCard(key: ValueKey(deal.gameID), deal: deal);
+  Widget _card(BuildContext context, Deal deal) =>
+      DealCard(key: ValueKey(deal.gameID), deal: deal, onTap: () => AppRouter.openDeal(context, deal));
 }
 
 /// One row of 1 or 2 cards, top-aligned, each taking an equal share.

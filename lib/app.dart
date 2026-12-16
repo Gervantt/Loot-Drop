@@ -5,9 +5,10 @@ import 'blocs/deals/deals_bloc.dart';
 import 'blocs/stores/stores_cubit.dart';
 import 'blocs/theme/theme_cubit.dart';
 import 'core/app_info.dart';
+import 'core/routing/app_router.dart';
+import 'core/routing/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'repositories/deals_repository.dart';
-import 'screens/home_shell.dart';
 import 'services/image_loader.dart';
 
 /// Root widget. Repositories go in through the constructor (main.dart builds
@@ -44,7 +45,8 @@ class LootDropApp extends StatelessWidget {
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
-            home: const HomeShell(),
+            initialRoute: AppRoutes.home,
+            onGenerateRoute: AppRouter.onGenerateRoute,
           ),
         ),
       ),
