@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LootDrop developer spec</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#A64B00}a:hover{color:#7A3700}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #D6CCC0;border-radius:14px;background:#FFFFFF;font:400 13px/18px Inter,sans-serif;color:#1F1A16}
+.t th,.t td{padding:9px 12px;border-bottom:1px solid #EAE2D8;text-align:left;vertical-align:middle}
+.t thead th{background:#F3EDE5;font:600 12px/16px Inter,sans-serif;color:#5C5147}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="width: 1280px; min-height: 2700px; box-sizing: border-box; padding: 56px; background: #FAF6F1; display: flex; flex-direction: column; gap: 40px; font-family: Inter, sans-serif; color: #1F1A16">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font: 700 44px/52px 'Space Grotesk', sans-serif; letter-spacing: -0.8px">LootDrop — implementation spec</h1>
+    <p style="margin: 0; max-width: 1000px; font: 400 16px/24px Inter, sans-serif; color: #4A4037">Flutter, <code>useMaterial3: true</code>. Build both <code>ColorScheme</code>s by hand from these tokens rather than <code>ColorScheme.fromSeed</code>, which would shift the amber. Units are dp / sp. Fonts via <code>google_fonts</code>: Space Grotesk (titles, prices, tags) and Inter (everything else).</p>
+  </div>
+
+  <div style="display: flex; gap: 40px; align-items: flex-start">
+    <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font: 700 22px/28px 'Space Grotesk', sans-serif">1 · Color tokens</h2>
+      <table class="t" style="width: 100%">
+        <thead><tr><th scope="col" style="width: 27%">ColorScheme role</th><th scope="col" style="width: 15%">Dark</th><th scope="col" style="width: 15%">Light</th><th scope="col" style="width: 43%">Used for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>surface</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #14110F; border: 1px solid rgba(0,0,0,0.15)"></span>#14110F</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #FAF6F1; border: 1px solid rgba(0,0,0,0.15)"></span>#FAF6F1</span></td><td>Screen background, splash</td></tr>
+          <tr><th scope="row"><code>surfaceContainerLow</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #1C1916; border: 1px solid rgba(0,0,0,0.15)"></span>#1C1916</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #FFFFFF; border: 1px solid rgba(0,0,0,0.15)"></span>#FFFFFF</span></td><td>Deal cards, store list, watchlist rows</td></tr>
+          <tr><th scope="row"><code>surfaceContainer</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #26221E; border: 1px solid rgba(0,0,0,0.15)"></span>#26221E</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #F3EDE5; border: 1px solid rgba(0,0,0,0.15)"></span>#F3EDE5</span></td><td>Search field, NavigationBar, skeleton base</td></tr>
+          <tr><th scope="row"><code>surfaceContainerHigh</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #312C27; border: 1px solid rgba(0,0,0,0.15)"></span>#312C27</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #EAE2D8; border: 1px solid rgba(0,0,0,0.15)"></span>#EAE2D8</span></td><td>Sort chip, store monograms, offline banner, skeleton lines, refresh disc</td></tr>
+          <tr><th scope="row"><code>onSurface</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #F4EEE7; border: 1px solid rgba(0,0,0,0.15)"></span>#F4EEE7</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #1F1A16; border: 1px solid rgba(0,0,0,0.15)"></span>#1F1A16</span></td><td>Titles, prices, body text</td></tr>
+          <tr><th scope="row"><code>onSurfaceVariant</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #BDB2A6; border: 1px solid rgba(0,0,0,0.15)"></span>#BDB2A6</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #62574C; border: 1px solid rgba(0,0,0,0.15)"></span>#62574C</span></td><td>Meta text, struck old price, icons, inactive nav</td></tr>
+          <tr><th scope="row"><code>outline</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #5A5149; border: 1px solid rgba(0,0,0,0.15)"></span>#5A5149</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #B5A898; border: 1px solid rgba(0,0,0,0.15)"></span>#B5A898</span></td><td>Chip and outlined-button borders, MC chip</td></tr>
+          <tr><th scope="row"><code>outlineVariant</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #2E2925; border: 1px solid rgba(0,0,0,0.15)"></span>#2E2925</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #E6DDD2; border: 1px solid rgba(0,0,0,0.15)"></span>#E6DDD2</span></td><td>Card borders, list dividers</td></tr>
+          <tr><th scope="row"><code>primary</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #FFB13D; border: 1px solid rgba(0,0,0,0.15)"></span>#FFB13D</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #A64B00; border: 1px solid rgba(0,0,0,0.15)"></span>#A64B00</span></td><td>FAB, Retry, links, “Save $”, section headers, badge, dropped price</td></tr>
+          <tr><th scope="row"><code>onPrimary</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #2B1800; border: 1px solid rgba(0,0,0,0.15)"></span>#2B1800</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #FFFFFF; border: 1px solid rgba(0,0,0,0.15)"></span>#FFFFFF</span></td><td>Text and icons on primary</td></tr>
+          <tr><th scope="row"><code>primaryContainer</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #4D3210; border: 1px solid rgba(0,0,0,0.15)"></span>#4D3210</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #FFDDB8; border: 1px solid rgba(0,0,0,0.15)"></span>#FFDDB8</span></td><td>Selected chips, nav indicator, “Cheapest ever”, “Price dropped”, saved FAB</td></tr>
+          <tr><th scope="row"><code>onPrimaryContainer</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #FFDDB0; border: 1px solid rgba(0,0,0,0.15)"></span>#FFDDB0</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #3B1D00; border: 1px solid rgba(0,0,0,0.15)"></span>#3B1D00</span></td><td>Text and icons on primaryContainer</td></tr>
+          <tr><th scope="row"><code>error</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #FF8A7A; border: 1px solid rgba(0,0,0,0.15)"></span>#FF8A7A</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #B3261E; border: 1px solid rgba(0,0,0,0.15)"></span>#B3261E</span></td><td>Error text (forms, snackbars)</td></tr>
+          <tr><th scope="row"><code>errorContainer</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #5C1F17; border: 1px solid rgba(0,0,0,0.15)"></span>#5C1F17</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #F9DEDC; border: 1px solid rgba(0,0,0,0.15)"></span>#F9DEDC</span></td><td>Swipe-to-remove background, “No connection” disc</td></tr>
+          <tr><th scope="row"><code>onErrorContainer</code></th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #FFDAD4; border: 1px solid rgba(0,0,0,0.15)"></span>#FFDAD4</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #410E0B; border: 1px solid rgba(0,0,0,0.15)"></span>#410E0B</span></td><td>Trash icon and “Remove” label</td></tr>
+          <tr><th scope="row"><code>lootTag</code> (ThemeExtension)</th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #FFB13D; border: 1px solid rgba(0,0,0,0.15)"></span>#FFB13D</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #FFB13D; border: 1px solid rgba(0,0,0,0.15)"></span>#FFB13D</span></td><td>“−75%” tag on images; text #2B1800 in both themes</td></tr>
+          <tr><th scope="row"><code>imageScrim</code> (ThemeExtension)</th><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: rgba(20,17,15,0.55); border: 1px solid rgba(0,0,0,0.15)"></span>#14110F 55%</span></td><td><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 6px; background: rgba(20,17,15,0.55); border: 1px solid rgba(0,0,0,0.15)"></span>#14110F 55%</span></td><td>Heart and back buttons over images (icon #FFFFFF)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="width: 400px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font: 700 22px/28px 'Space Grotesk', sans-serif">Contrast (WCAG, AA = 4.5:1)</h2>
+      <table class="t" style="width: 100%">
+        <thead><tr><th scope="col" style="width: 56%">Pair</th><th scope="col" style="width: 22%">Dark</th><th scope="col" style="width: 22%">Light</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">onSurface on surface</th><td>16.3:1</td><td>16.0:1</td></tr>
+          <tr><th scope="row">onSurfaceVariant on card</th><td>8.4:1</td><td>7.0:1</td></tr>
+          <tr><th scope="row">onSurfaceVariant on containerHigh</th><td>6.6:1</td><td>5.5:1</td></tr>
+          <tr><th scope="row">primary text on card</th><td>9.7:1</td><td>5.8:1</td></tr>
+          <tr><th scope="row">onPrimary on primary</th><td>9.4:1</td><td>5.8:1</td></tr>
+          <tr><th scope="row">onPrimaryContainer on container</th><td>9.1:1</td><td>12.0:1</td></tr>
+          <tr><th scope="row">Loot tag text on tag</th><td>9.4:1</td><td>9.4:1</td></tr>
+          <tr><th scope="row">onErrorContainer on container</th><td>9.8:1</td><td>12.8:1</td></tr>
+        </tbody>
+      </table>
+      <p style="margin: 0; font: 400 13px/19px Inter, sans-serif; color: #5C5147">Light theme uses burnt amber #A64B00 for primary because #FFB13D on white is only 1.8:1. The loot tag keeps bright amber with dark text in both themes, so it reads as the brand mark.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font: 700 22px/28px 'Space Grotesk', sans-serif">2 · Type scale</h2>
+    <table class="t" style="width: 100%">
+      <thead><tr><th scope="col" style="width: 18%">TextTheme role</th><th scope="col" style="width: 16%">Font</th><th scope="col" style="width: 13%">Size / line (sp)</th><th scope="col" style="width: 9%">Weight</th><th scope="col" style="width: 44%">Used for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>displaySmall</code></th><td>Space Grotesk</td><td>36 / 44</td><td>700</td><td>Splash wordmark (letter-spacing −0.5)</td></tr>
+        <tr><th scope="row"><code>headlineSmall</code></th><td>Space Grotesk</td><td>24 / 32</td><td>700</td><td>Tab titles: Watchlist, Settings</td></tr>
+        <tr><th scope="row"><code>titleLarge</code></th><td>Space Grotesk</td><td>22 / 28</td><td>700</td><td>App-bar wordmark, game title on detail (max 3 lines), empty and error titles</td></tr>
+        <tr><th scope="row"><code>price</code> (extension)</th><td>Space Grotesk</td><td>24 / 28 · 18 / 24 · 16 / 20</td><td>700</td><td>Card price · Watchlist price · store-row price; tabular figures</td></tr>
+        <tr><th scope="row"><code>titleMedium</code></th><td>Inter</td><td>16 / 22</td><td>600</td><td>Deal card title (maxLines 2, ellipsis), section headings</td></tr>
+        <tr><th scope="row"><code>bodyLarge</code></th><td>Inter</td><td>16 / 24</td><td>400–500</td><td>Search input, settings tile titles</td></tr>
+        <tr><th scope="row"><code>bodyMedium</code></th><td>Inter</td><td>14 / 20</td><td>400</td><td>Messages, tile subtitles, Watchlist title (600, maxLines 2)</td></tr>
+        <tr><th scope="row"><code>labelLarge</code></th><td>Inter</td><td>14 / 20</td><td>600</td><td>Buttons; FAB label 15 / 20</td></tr>
+        <tr><th scope="row"><code>labelMedium</code></th><td>Inter</td><td>12–13 / 16</td><td>500–600</td><td>Chips, nav labels, store + rating meta row, banners</td></tr>
+        <tr><th scope="row"><code>labelSmall</code></th><td>Inter</td><td>11 / 16</td><td>700</td><td>Badge count, MC chip, savings %, “Best”</td></tr>
+        <tr><th scope="row"><code>lootTag</code> (extension)</th><td>Space Grotesk</td><td>16 / 20</td><td>700</td><td>“−75%” discount tag on thumbnails</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font: 700 22px/28px 'Space Grotesk', sans-serif">3 · Spacing (4 dp grid)</h2>
+      <table class="t" style="width: 100%">
+        <thead><tr><th scope="col" style="width: 30%">Token</th><th scope="col" style="width: 18%">dp</th><th scope="col" style="width: 52%">Where</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">xs</th><td>4</td><td>Icon–label gaps</td></tr>
+          <tr><th scope="row">sm</th><td>8</td><td>Chip gap, title–meta gap</td></tr>
+          <tr><th scope="row">md</th><td>12</td><td>Chip row gap; screen margin under 360 dp</td></tr>
+          <tr><th scope="row">lg</th><td>16</td><td>Screen margin, card padding, card gap</td></tr>
+          <tr><th scope="row">xl</th><td>24</td><td>FAB bottom offset, empty-state padding</td></tr>
+          <tr><th scope="row">xxl</th><td>32</td><td>Empty / error side padding</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font: 700 22px/28px 'Space Grotesk', sans-serif">4 · Corner radii</h2>
+      <table class="t" style="width: 100%">
+        <thead><tr><th scope="col" style="width: 30%">Token</th><th scope="col" style="width: 18%">dp</th><th scope="col" style="width: 52%">Where</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">xs</th><td>6</td><td>MC chip, savings %, small monogram</td></tr>
+          <tr><th scope="row">sm</th><td>10</td><td>Filter chips, list thumbnails, loot tag (10·10·10·3)</td></tr>
+          <tr><th scope="row">md</th><td>12</td><td>Store logo tile, app icon mask</td></tr>
+          <tr><th scope="row">lg</th><td>16</td><td>Banner, highlight block, FAB, nav indicator</td></tr>
+          <tr><th scope="row">xl</th><td>20</td><td>Deal cards, store list, Watchlist rows</td></tr>
+          <tr><th scope="row">full</th><td>999</td><td>Search field, buttons, badge, icon buttons</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font: 700 22px/28px 'Space Grotesk', sans-serif">5 · Sizes &amp; touch</h2>
+      <table class="t" style="width: 100%">
+        <thead><tr><th scope="col" style="width: 46%">Element</th><th scope="col" style="width: 54%">Size</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Icon buttons, Open, Retry (text)</th><td>48 × 48 min</td></tr>
+          <tr><th scope="row">Filter chips</th><td>36 visual, 48 hit (tapTargetSize.padded)</td></tr>
+          <tr><th scope="row">Search field</th><td>52 high</td></tr>
+          <tr><th scope="row">Primary Retry / FAB</th><td>56 high</td></tr>
+          <tr><th scope="row">NavigationBar</th><td>80 high, indicator 64 × 32</td></tr>
+          <tr><th scope="row">Thumbnails</th><td>AspectRatio 460 / 215, BoxFit.cover</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font: 700 22px/28px 'Space Grotesk', sans-serif">6 · Behaviour notes</h2>
+    <ul style="margin: 0; padding-left: 20px; columns: 2; column-gap: 48px; font: 400 14px/21px Inter, sans-serif; color: #2E2722">
+      <li style="margin-bottom: 8px">No fixed heights on anything holding text; titles use <code>maxLines</code> + <code>TextOverflow.ellipsis</code>, meta and price rows are <code>Wrap</code>s, so nothing overflows at 320 dp or at 1.3× text scale.</li>
+      <li style="margin-bottom: 8px">Under 360 dp width: 12 dp margins and 88 dp Watchlist thumbnails. From 600 dp: deal list becomes a 2-column grid.</li>
+      <li style="margin-bottom: 8px">Live search: debounce 350 ms, cancel the previous request, keep chips visible. No results → Empty state with “Clear search &amp; filters”.</li>
+      <li style="margin-bottom: 8px">Error state only when there is no cache. With a cache, show cached deals plus the Offline banner and its Retry.</li>
+      <li style="margin-bottom: 8px">Pull to refresh: <code>RefreshIndicator</code>, color primary, background surfaceContainerHigh.</li>
+      <li style="margin-bottom: 8px">Skeleton shimmer surfaceContainer → surfaceContainerHigh, 1.2 s loop; static when <code>MediaQuery.disableAnimations</code> is true.</li>
+      <li style="margin-bottom: 8px">Hero tag <code>deal-thumb-&lt;dealID&gt;</code> on the card image and the detail header; card radius 20 animates to 0.</li>
+      <li style="margin-bottom: 8px">FAB toggles: filled primary “Add to Watchlist” ↔ primaryContainer “In Watchlist” with a check; Snackbar confirms with Undo.</li>
+      <li style="margin-bottom: 8px">Watchlist rows: <code>Dismissible</code>, endToStart, errorContainer background, Snackbar “Removed · Undo”. “Price dropped” when current best &lt; price when saved.</li>
+      <li style="margin-bottom: 8px">Nav badge = Watchlist count, hidden at 0.</li>
+      <li style="margin-bottom: 8px">Data: rating from <code>steamRatingText</code>; MC chip only when <code>metacriticScore</code> ≠ “0”; cheapest ever from <code>/games?id=</code> → <code>cheapestPriceEver</code>; Open → CheapShark redirect with the <code>dealID</code>. Store icons come from the stores endpoint; the monogram tile is the fallback.</li>
+      <li style="margin-bottom: 8px">Splash: <code>flutter_native_splash</code>. Android 12+ shows the icon only on the surface color; the first Flutter frame adds the wordmark so the hand-off is seamless.</li>
+    </ul>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

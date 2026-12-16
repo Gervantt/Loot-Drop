@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LootDrop game detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{ bw }}px; height: {{ bh }}px; box-sizing: border-box; padding: 40px; background: #DCD4C9; display: flex; gap: 40px; font-family: Inter, sans-serif; color: #1F1A16">
+<sc-for list="{{ themes }}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font: 600 14px/20px Inter, sans-serif; color: #3A332D">{{ t.label }} · {{ stateName }} · {{ w }}×{{ h }}</span>
+<div style="position: relative; width: {{ w }}px; height: {{ h }}px; border-radius: 28px; overflow: hidden; box-shadow: 0 12px 40px rgba(20,17,15,0.25); --bg: {{ t.bg }}; --sf: {{ t.sf }}; --sc: {{ t.sc }}; --sch: {{ t.sch }}; --ol: {{ t.ol }}; --olv: {{ t.olv }}; --on: {{ t.on }}; --onv: {{ t.onv }}; --pr: {{ t.pr }}; --onpr: {{ t.onpr }}; --prc: {{ t.prc }}; --onprc: {{ t.onprc }}; background: var(--bg); color: var(--on)">
+
+<div style="position: relative; aspect-ratio: 460 / 215; background: #3D1F2B">
+  <svg width="100%" height="100%" viewBox="0 0 460 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ember Frontier header art" style="display: block"><rect width="460" height="215" fill="#3D1F2B"/><circle cx="330" cy="78" r="44" fill="#FF8A4C"/><path d="M0 215V150l90-55 80 55 90-80 100 70 100-40v115z" fill="#1A1014"/><path d="M0 215v-30l120-30 110 40 130-50 100 30v40z" fill="#000" fill-opacity="0.25"/></svg>
+  <a href="Deals.dc.html" aria-label="Back to deals" style="position: absolute; left: 8px; top: 8px; width: 48px; height: 48px; border-radius: 999px; background: rgba(20,17,15,0.55); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+</div>
+
+<div style="padding: 16px {{ pad }}px 112px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 style="margin: 0; font: 700 22px/28px 'Space Grotesk', sans-serif; color: var(--on); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden">Ember Frontier</h1>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font: 500 13px/18px Inter, sans-serif; color: var(--onv)">
+      <span style="display: flex; align-items: center; gap: 4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 20H7"/></svg>Very Positive on Steam</span>
+      <span aria-label="Metacritic 86" style="padding: 1px 6px; border: 1px solid var(--ol); border-radius: 6px; font: 700 12px/16px Inter, sans-serif; color: var(--on)">MC 86</span>
+    </div>
+  </div>
+
+  <div style="padding: 14px 16px; border-radius: 16px; background: var(--prc); color: var(--onprc); display: flex; align-items: center; gap: 14px">
+    <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; background: var(--pr); color: var(--onpr); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-3-2 2-3 4-3 7a6 6 0 0 0 6 6z"/></svg></div>
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+      <span style="font: 600 12px/16px Inter, sans-serif">Cheapest ever</span>
+      <span style="font: 700 17px/22px 'Space Grotesk', sans-serif">$3.99 on 14 Mar 2025</span>
+      <span style="font: 400 12px/16px Inter, sans-serif">Today’s best is $1.00 above the record</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: baseline; gap: 8px">
+      <h2 style="margin: 0; font: 600 16px/22px Inter, sans-serif; color: var(--on)">Prices in stores</h2>
+      <span style="margin-left: auto; font: 400 12px/16px Inter, sans-serif; color: var(--onv)">5 stores</span>
+    </div>
+    <div style="background: var(--sf); border: 1px solid var(--olv); border-radius: 20px; overflow: hidden">
+      <sc-for list="{{ stores }}" as="s" hint-placeholder-count="5">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px 8px 12px 14px; border-top: {{ s.bt }}">
+          <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: var(--sch); color: var(--on); display: flex; align-items: center; justify-content: center; font: 700 16px/1 'Space Grotesk', sans-serif">{{ s.si }}</span>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <div style="display: flex; align-items: center; gap: 6px; min-width: 0">
+              <span style="font: 600 14px/20px Inter, sans-serif; color: var(--on); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ s.name }}</span>
+              <sc-if value="{{ s.best }}" hint-placeholder-val="{{ false }}"><span style="flex-shrink: 0; font: 700 11px/16px Inter, sans-serif; color: var(--pr)">Best</span></sc-if>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px">
+              <span style="font: 700 16px/20px 'Space Grotesk', sans-serif; color: var(--on)">{{ s.price }}</span>
+              <s style="font: 400 12px/16px Inter, sans-serif; color: var(--onv)">{{ s.was }}</s>
+              <span style="padding: 0 5px; border-radius: 6px; background: var(--prc); color: var(--onprc); font: 700 11px/16px Inter, sans-serif">{{ s.off }}</span>
+            </div>
+          </div>
+          <button aria-label="Open {{ s.name }}" style="flex-shrink: 0; height: 48px; padding: 0 12px 0 14px; border: 1px solid var(--ol); border-radius: 999px; background: transparent; color: var(--pr); display: flex; align-items: center; gap: 6px; font: 600 14px/20px Inter, sans-serif">Open<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}">
+  <button onClick="{{ toggle }}" aria-pressed="true" style="position: absolute; right: {{ pad }}px; bottom: 24px; height: 56px; padding: 0 20px 0 16px; border: 0; border-radius: 16px; background: var(--prc); color: var(--onprc); display: flex; align-items: center; gap: 10px; font: 600 15px/20px Inter, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>In Watchlist</button>
+</sc-if>
+<sc-if value="{{ notSaved }}" hint-placeholder-val="{{ true }}">
+  <button onClick="{{ toggle }}" aria-pressed="false" style="position: absolute; right: {{ pad }}px; bottom: 24px; height: 56px; padding: 0 20px 0 16px; border: 0; border-radius: 16px; background: var(--pr); color: var(--onpr); display: flex; align-items: center; gap: 10px; font: 600 15px/20px Inter, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Add to Watchlist</button>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"saved":{"editor":"enum","options":["no","yes"],"default":"no"},"size":{"editor":"enum","options":["320","360","412"],"default":"360"},"$preview":{"width":840,"height":912}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const size = String(this.props.size ?? '360');
+    const dims = { '320': [320, 640], '360': [360, 800], '412': [412, 915] }[size] || [360, 800];
+    const w = dims[0], h = dims[1];
+    const initial = (this.props.saved ?? 'no') === 'yes';
+    const saved = this.state && this.state.saved !== undefined ? this.state.saved : initial;
+    const T = {
+      dark: { label: 'Dark', bg: '#14110F', sf: '#1C1916', sc: '#26221E', sch: '#312C27', ol: '#5A5149', olv: '#2E2925', on: '#F4EEE7', onv: '#BDB2A6', pr: '#FFB13D', onpr: '#2B1800', prc: '#4D3210', onprc: '#FFDDB0' },
+      light: { label: 'Light', bg: '#FAF6F1', sf: '#FFFFFF', sc: '#F3EDE5', sch: '#EAE2D8', ol: '#B5A898', olv: '#E6DDD2', on: '#1F1A16', onv: '#62574C', pr: '#A64B00', onpr: '#FFFFFF', prc: '#FFDDB8', onprc: '#3B1D00' }
+    };
+    const stores = [
+      { name: 'Steam', si: 'S', price: '$4.99', was: '$19.99', off: '−75%', best: true },
+      { name: 'GOG', si: 'G', price: '$5.49', was: '$19.99', off: '−73%', best: false },
+      { name: 'Humble Store', si: 'H', price: '$5.99', was: '$19.99', off: '−70%', best: false },
+      { name: 'Fanatical', si: 'F', price: '$6.79', was: '$19.99', off: '−66%', best: false },
+      { name: 'Epic Games Store', si: 'E', price: '$9.99', was: '$19.99', off: '−50%', best: false }
+    ].map((s, i) => ({ ...s, bt: i === 0 ? '0' : '1px solid var(--olv)' }));
+    return {
+      w, h, bw: w * 2 + 120, bh: h + 112, pad: w < 360 ? 12 : 16,
+      stateName: saved ? 'Detail, in Watchlist' : 'Detail',
+      themes: [T.dark, T.light],
+      stores, saved, notSaved: !saved,
+      toggle: () => this.setState({ saved: !saved })
+    };
+  }
+}
+</script>
+</body>
+</html>

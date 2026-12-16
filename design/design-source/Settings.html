@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LootDrop Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{ bw }}px; height: {{ bh }}px; box-sizing: border-box; padding: 40px; background: #DCD4C9; display: flex; gap: 40px; font-family: Inter, sans-serif; color: #1F1A16">
+<sc-for list="{{ themes }}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font: 600 14px/20px Inter, sans-serif; color: #3A332D">{{ t.label }} · Settings · {{ w }}×{{ h }}</span>
+<div style="position: relative; width: {{ w }}px; height: {{ h }}px; border-radius: 28px; overflow: hidden; box-shadow: 0 12px 40px rgba(20,17,15,0.25); --bg: {{ t.bg }}; --sf: {{ t.sf }}; --sc: {{ t.sc }}; --sch: {{ t.sch }}; --ol: {{ t.ol }}; --olv: {{ t.olv }}; --on: {{ t.on }}; --onv: {{ t.onv }}; --pr: {{ t.pr }}; --onpr: {{ t.onpr }}; --prc: {{ t.prc }}; --onprc: {{ t.onprc }}; --er: {{ t.er }}; background: var(--bg); color: var(--on)">
+
+<div style="padding: 8px {{ pad }}px 0; min-height: 64px; display: flex; align-items: center">
+  <h1 style="margin: 0; font: 700 24px/32px 'Space Grotesk', sans-serif; color: var(--on)">Settings</h1>
+</div>
+
+<div style="padding: 0 0 96px; display: flex; flex-direction: column">
+  <h2 style="margin: 0; padding: 12px {{ pad }}px 4px; font: 600 14px/20px Inter, sans-serif; color: var(--pr)">Appearance</h2>
+  <button role="switch" aria-checked="{{ t.dmChecked }}" style="min-height: 72px; padding: 8px {{ pad }}px; border: 0; background: transparent; display: flex; align-items: center; gap: 16px; text-align: left; color: var(--on); font-family: Inter, sans-serif">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--onv)"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font: 500 16px/24px Inter, sans-serif">Dark mode</span><span style="font: 400 14px/20px Inter, sans-serif; color: var(--onv)">{{ t.dmSub }}</span></span>
+    <span aria-hidden="true" style="position: relative; width: 52px; height: 32px; flex-shrink: 0; box-sizing: border-box; border-radius: 16px; border: 2px solid {{ t.trackBd }}; background: {{ t.trackBg }}"><span style="position: absolute; top: {{ t.thumbTop }}px; left: {{ t.thumbX }}px; width: {{ t.thumb }}px; height: {{ t.thumb }}px; border-radius: 999px; background: {{ t.thumbBg }}"></span></span>
+  </button>
+
+  <h2 style="margin: 0; padding: 12px {{ pad }}px 4px; font: 600 14px/20px Inter, sans-serif; color: var(--pr)">Deals</h2>
+  <button style="min-height: 72px; padding: 8px {{ pad }}px; border: 0; background: transparent; display: flex; align-items: center; gap: 16px; text-align: left; color: var(--on); font-family: Inter, sans-serif">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--onv)"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font: 500 16px/24px Inter, sans-serif">Default store filter</span><span style="font: 400 14px/20px Inter, sans-serif; color: var(--onv)">All stores</span></span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--onv)"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+
+  <h2 style="margin: 0; padding: 12px {{ pad }}px 4px; font: 600 14px/20px Inter, sans-serif; color: var(--pr)">Storage</h2>
+  <button style="min-height: 72px; padding: 8px {{ pad }}px; border: 0; background: transparent; display: flex; align-items: center; gap: 16px; text-align: left; color: var(--on); font-family: Inter, sans-serif">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--onv)"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font: 500 16px/24px Inter, sans-serif">Clear cached data</span><span style="font: 400 14px/20px Inter, sans-serif; color: var(--onv)">12.4 MB of saved deals and images. Your Watchlist is kept.</span></span>
+  </button>
+
+  <h2 style="margin: 0; padding: 12px {{ pad }}px 4px; font: 600 14px/20px Inter, sans-serif; color: var(--pr)">About</h2>
+  <div style="min-height: 56px; padding: 8px {{ pad }}px; box-sizing: border-box; display: flex; align-items: center; gap: 16px">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; color: var(--onv)"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font: 500 16px/24px Inter, sans-serif">App version</span><span style="font: 400 14px/20px Inter, sans-serif; color: var(--onv)">1.0.0 (build 12)</span></span>
+  </div>
+  <a href="https://www.cheapshark.com" style="min-height: 72px; padding: 8px {{ pad }}px; box-sizing: border-box; display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--on)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--onv)"><path d="M4 6h16v12H4zM4 10h16"/></svg>
+    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font: 500 16px/24px Inter, sans-serif">Data by CheapShark</span><span style="font: 400 14px/20px Inter, sans-serif; color: var(--onv)">Prices and deals via the CheapShark API</span></span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--onv)"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+  </a>
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; box-sizing: border-box; padding: 12px 0 16px; background: var(--sc); display: flex">
+  <a href="Deals.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--onv); font: 600 12px/16px Inter, sans-serif">
+    <span style="width: 64px; height: 32px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Deals</a>
+  <a href="Watchlist.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--onv); font: 600 12px/16px Inter, sans-serif">
+    <span style="position: relative; width: 64px; height: 32px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span aria-label="3 saved" style="position: absolute; top: 0; left: 36px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: var(--pr); color: var(--onpr); font: 700 11px/16px Inter, sans-serif; text-align: center">3</span></span>Watchlist</a>
+  <a href="Settings.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--on); font: 600 12px/16px Inter, sans-serif">
+    <span style="width: 64px; height: 32px; border-radius: 16px; background: var(--prc); color: var(--onprc); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>Settings</a>
+</nav>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["320","360","412"],"default":"360"},"$preview":{"width":840,"height":912}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const size = String(this.props.size ?? '360');
+    const dims = { '320': [320, 640], '360': [360, 800], '412': [412, 915] }[size] || [360, 800];
+    const w = dims[0], h = dims[1];
+    const on = { dmChecked: 'true', dmSub: 'On', trackBg: 'var(--pr)', trackBd: 'var(--pr)', thumbBg: 'var(--onpr)', thumb: 24, thumbTop: 2, thumbX: 22 };
+    const off = { dmChecked: 'false', dmSub: 'Off', trackBg: 'var(--sch)', trackBd: 'var(--onv)', thumbBg: 'var(--onv)', thumb: 16, thumbTop: 6, thumbX: 6 };
+    const T = {
+      dark: { label: 'Dark', bg: '#14110F', sf: '#1C1916', sc: '#26221E', sch: '#312C27', ol: '#5A5149', olv: '#2E2925', on: '#F4EEE7', onv: '#BDB2A6', pr: '#FFB13D', onpr: '#2B1800', prc: '#4D3210', onprc: '#FFDDB0', er: '#FF8A7A', ...on },
+      light: { label: 'Light', bg: '#FAF6F1', sf: '#FFFFFF', sc: '#F3EDE5', sch: '#EAE2D8', ol: '#B5A898', olv: '#E6DDD2', on: '#1F1A16', onv: '#62574C', pr: '#A64B00', onpr: '#FFFFFF', prc: '#FFDDB8', onprc: '#3B1D00', er: '#B3261E', ...off }
+    };
+    return { w, h, bw: w * 2 + 120, bh: h + 112, pad: w < 360 ? 12 : 16, themes: [T.dark, T.light] };
+  }
+}
+</script>
+</body>
+</html>
