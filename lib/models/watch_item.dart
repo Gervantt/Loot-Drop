@@ -20,15 +20,15 @@ class WatchItem extends Equatable {
   });
 
   factory WatchItem.fromDeal(Deal deal, {DateTime? now}) => WatchItem(
-        gameID: deal.gameID,
-        title: deal.title,
-        thumb: deal.thumb,
-        steamAppID: deal.steamAppID,
-        priceWhenSaved: deal.salePrice,
-        currentPrice: deal.salePrice,
-        bestStoreID: deal.storeID,
-        savedAt: now ?? DateTime.now(),
-      );
+    gameID: deal.gameID,
+    title: deal.title,
+    thumb: deal.thumb,
+    steamAppID: deal.steamAppID,
+    priceWhenSaved: deal.salePrice,
+    currentPrice: deal.salePrice,
+    bestStoreID: deal.storeID,
+    savedAt: now ?? DateTime.now(),
+  );
 
   factory WatchItem.fromDetail(GameDetail detail, {DateTime? now}) {
     final best = detail.bestDeal;
@@ -78,28 +78,36 @@ class WatchItem extends Equatable {
   String get imageUrl => ApiUrls.gameImage(steamAppID: steamAppID, thumb: thumb);
 
   WatchItem copyWith({double? currentPrice, String? bestStoreID}) => WatchItem(
-        gameID: gameID,
-        title: title,
-        thumb: thumb,
-        steamAppID: steamAppID,
-        priceWhenSaved: priceWhenSaved,
-        currentPrice: currentPrice ?? this.currentPrice,
-        bestStoreID: bestStoreID ?? this.bestStoreID,
-        savedAt: savedAt,
-      );
+    gameID: gameID,
+    title: title,
+    thumb: thumb,
+    steamAppID: steamAppID,
+    priceWhenSaved: priceWhenSaved,
+    currentPrice: currentPrice ?? this.currentPrice,
+    bestStoreID: bestStoreID ?? this.bestStoreID,
+    savedAt: savedAt,
+  );
 
   Map<String, dynamic> toJson() => {
-        'gameID': gameID,
-        'title': title,
-        'thumb': thumb,
-        'steamAppID': steamAppID,
-        'priceWhenSaved': priceWhenSaved,
-        'currentPrice': currentPrice,
-        'bestStoreID': bestStoreID,
-        'savedAt': savedAt.millisecondsSinceEpoch,
-      };
+    'gameID': gameID,
+    'title': title,
+    'thumb': thumb,
+    'steamAppID': steamAppID,
+    'priceWhenSaved': priceWhenSaved,
+    'currentPrice': currentPrice,
+    'bestStoreID': bestStoreID,
+    'savedAt': savedAt.millisecondsSinceEpoch,
+  };
 
   @override
-  List<Object?> get props =>
-      [gameID, title, thumb, steamAppID, priceWhenSaved, currentPrice, bestStoreID, savedAt];
+  List<Object?> get props => [
+    gameID,
+    title,
+    thumb,
+    steamAppID,
+    priceWhenSaved,
+    currentPrice,
+    bestStoreID,
+    savedAt,
+  ];
 }

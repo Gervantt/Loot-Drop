@@ -78,21 +78,21 @@ class Deal extends Equatable {
   String get imageUrl => ApiUrls.gameImage(steamAppID: steamAppID, thumb: thumb);
 
   Map<String, dynamic> toJson() => {
-        'dealID': dealID,
-        'gameID': gameID,
-        'title': title,
-        'storeID': storeID,
-        'salePrice': salePrice,
-        'normalPrice': normalPrice,
-        'savings': savings,
-        'metacriticScore': metacriticScore,
-        'steamRatingText': steamRatingText,
-        'steamAppID': steamAppID,
-        'thumb': thumb,
-        'releaseDate': releaseDate,
-        'lastChange': lastChange,
-        'dealRating': dealRating,
-      };
+    'dealID': dealID,
+    'gameID': gameID,
+    'title': title,
+    'storeID': storeID,
+    'salePrice': salePrice,
+    'normalPrice': normalPrice,
+    'savings': savings,
+    'metacriticScore': metacriticScore,
+    'steamRatingText': steamRatingText,
+    'steamAppID': steamAppID,
+    'thumb': thumb,
+    'releaseDate': releaseDate,
+    'lastChange': lastChange,
+    'dealRating': dealRating,
+  };
 
   Deal copyWith({double? salePrice, double? normalPrice, double? savings, String? storeID}) {
     return Deal(
@@ -115,19 +115,19 @@ class Deal extends Equatable {
 
   @override
   List<Object?> get props => [
-        dealID,
-        gameID,
-        title,
-        storeID,
-        salePrice,
-        normalPrice,
-        savings,
-        metacriticScore,
-        steamRatingText,
-        steamAppID,
-        thumb,
-        releaseDate,
-        lastChange,
-        dealRating,
-      ];
+    dealID,
+    gameID,
+    title,
+    storeID,
+    salePrice,
+    normalPrice,
+    savings,
+    metacriticScore,
+    steamRatingText,
+    steamAppID,
+    thumb,
+    releaseDate,
+    lastChange,
+    dealRating,
+  ];
 }

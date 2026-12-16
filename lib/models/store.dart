@@ -37,14 +37,14 @@ class Store extends Equatable {
 
   /// Stored back in the same shape the API uses, so fromJson reads both.
   Map<String, dynamic> toJson() => {
-        'storeID': storeID,
-        'storeName': storeName,
-        'isActive': isActive ? 1 : 0,
-        'images': {
-          'logo': logoUrl.replaceFirst(ApiUrls.site, ''),
-          'icon': iconUrl.replaceFirst(ApiUrls.site, ''),
-        },
-      };
+    'storeID': storeID,
+    'storeName': storeName,
+    'isActive': isActive ? 1 : 0,
+    'images': {
+      'logo': logoUrl.replaceFirst(ApiUrls.site, ''),
+      'icon': iconUrl.replaceFirst(ApiUrls.site, ''),
+    },
+  };
 
   @override
   List<Object?> get props => [storeID, storeName, isActive, logoUrl, iconUrl];

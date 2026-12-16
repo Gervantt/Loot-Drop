@@ -12,8 +12,10 @@ abstract final class AppTheme {
   static ThemeData get light => _build(AppColors.light);
 
   static LootTheme _loot(ColorScheme c) {
-    TextStyle price(double size, double line) => AppTypography.display(size, line)
-        .copyWith(color: c.onSurface, fontFeatures: AppTypography.tabularFigures);
+    TextStyle price(double size, double line) => AppTypography.display(
+      size,
+      line,
+    ).copyWith(color: c.onSurface, fontFeatures: AppTypography.tabularFigures);
     return LootTheme(
       lootTag: AppColors.lootTag,
       onLootTag: AppColors.onLootTag,

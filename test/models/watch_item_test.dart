@@ -55,7 +55,10 @@ void main() {
       expect(const DealFilters(), const DealFilters());
       expect(const DealFilters().isNarrowed, isFalse);
       expect(const DealFilters(maxPrice: 5).isNarrowed, isTrue);
-      expect(const DealFilters(storeId: '1').withQuery('halo'), const DealFilters(storeId: '1', query: 'halo'));
+      expect(
+        const DealFilters(storeId: '1').withQuery('halo'),
+        const DealFilters(storeId: '1', query: 'halo'),
+      );
     });
   });
 }

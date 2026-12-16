@@ -35,20 +35,20 @@ class StorePrice extends Equatable {
   String get redirectUrl => ApiUrls.redirect(dealID);
 
   Map<String, dynamic> toJson() => {
-        'storeID': storeID,
-        'dealID': dealID,
-        'price': price,
-        'retailPrice': retailPrice,
-        'savings': savings,
-      };
+    'storeID': storeID,
+    'dealID': dealID,
+    'price': price,
+    'retailPrice': retailPrice,
+    'savings': savings,
+  };
 
   StorePrice copyWith({double? price}) => StorePrice(
-        storeID: storeID,
-        dealID: dealID,
-        price: price ?? this.price,
-        retailPrice: retailPrice,
-        savings: savings,
-      );
+    storeID: storeID,
+    dealID: dealID,
+    price: price ?? this.price,
+    retailPrice: retailPrice,
+    savings: savings,
+  );
 
   @override
   List<Object?> get props => [storeID, dealID, price, retailPrice, savings];
