@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
+import 'deals_screen.dart';
+
 /// Bottom-navigation shell with the three tabs: Deals, Watchlist, Settings.
+/// IndexedStack keeps every tab alive, so scroll position and search survive
+/// switching tabs.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -11,12 +15,17 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
-  static const _titles = ['Deals', 'Watchlist', 'Settings'];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(child: Center(child: Text(_titles[_index]))),
+      body: IndexedStack(
+        index: _index,
+        children: const [
+          DealsScreen(),
+          SafeArea(child: Center(child: Text('Watchlist'))),
+          SafeArea(child: Center(child: Text('Settings'))),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
