@@ -8,6 +8,7 @@ import 'blocs/theme/theme_cubit.dart';
 import 'blocs/watchlist/watchlist_cubit.dart';
 import 'core/app_info.dart';
 import 'core/routing/app_router.dart';
+import 'core/routing/deep_link_listener.dart';
 import 'core/routing/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'models/deal_filters.dart';
@@ -30,6 +31,7 @@ class LootDropApp extends StatelessWidget {
     this.initialIsDark = true,
     this.initialWatchlist = const [],
     this.initialStoreId,
+    this.deepLinks = const Stream.empty(),
   });
 
   final DealsRepository dealsRepository;
@@ -41,6 +43,9 @@ class LootDropApp extends StatelessWidget {
 
   /// Default store chosen in Settings (null = All stores).
   final String? initialStoreId;
+
+  /// Incoming narxoz:// links (app_links in main.dart, a controller in tests).
+  final Stream<Uri> deepLinks;
 
   @override
   Widget build(BuildContext context) {
@@ -66,15 +71,18 @@ class LootDropApp extends StatelessWidget {
                   ..add(const DealsStarted()),
           ),
         ],
-        child: const _AppView(),
+        child: _AppView(deepLinks: deepLinks),
       ),
     );
   }
 }
 
-/// Stateful only to keep the global keys alive across theme rebuilds.
+/// Stateful only to keep the global keys alive across theme rebuilds
+/// (a new key on every rebuild would recreate the Navigator).
 class _AppView extends StatefulWidget {
-  const _AppView();
+  const _AppView({required this.deepLinks});
+
+  final Stream<Uri> deepLinks;
 
   @override
   State<_AppView> createState() => _AppViewState();
@@ -82,6 +90,7 @@ class _AppView extends StatefulWidget {
 
 class _AppViewState extends State<_AppView> {
   final _messengerKey = GlobalKey<ScaffoldMessengerState>();
+  final _navigatorKey = GlobalKey<NavigatorState>();
 
   @override
   Widget build(BuildContext context) {
@@ -93,10 +102,14 @@ class _AppViewState extends State<_AppView> {
         darkTheme: AppTheme.dark,
         themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
         scaffoldMessengerKey: _messengerKey,
+        navigatorKey: _navigatorKey,
         initialRoute: AppRoutes.home,
         onGenerateRoute: AppRouter.onGenerateRoute,
-        builder: (context, child) =>
-            WatchlistSnackBarListener(messengerKey: _messengerKey, child: child ?? const SizedBox()),
+        builder: (context, child) => DeepLinkListener(
+          links: widget.deepLinks,
+          navigatorKey: _navigatorKey,
+          child: WatchlistSnackBarListener(messengerKey: _messengerKey, child: child ?? const SizedBox()),
+        ),
       ),
     );
   }

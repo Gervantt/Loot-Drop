@@ -24,6 +24,7 @@ Future<void> pumpLootDrop(
   bool freshInstall = true,
   bool systemIsDark = true,
   Size size = const Size(360, 800),
+  Stream<Uri> deepLinks = const Stream.empty(),
 }) async {
   // Phone-sized logical screen (1 px = 1 dp), like the design screenshots.
   tester.view.physicalSize = size;
@@ -56,6 +57,7 @@ Future<void> pumpLootDrop(
       initialIsDark: settingsRepository.savedIsDark ?? systemIsDark,
       initialWatchlist: watchlistRepository.load(),
       initialStoreId: settingsRepository.defaultStoreId,
+      deepLinks: deepLinks,
     ),
   );
   await tester.pumpAndSettle();
