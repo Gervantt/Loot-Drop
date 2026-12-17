@@ -44,3 +44,10 @@ String formatRelativeDateTime(DateTime time, DateTime now) {
   };
   return '$prefix, ${formatTime(time)}';
 }
+
+/// 950 → "950 B", 12 700 → "12.4 KB", 13 000 000 → "12.4 MB".
+String formatBytes(int bytes) {
+  if (bytes < 1024) return '$bytes B';
+  if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
+  return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+}

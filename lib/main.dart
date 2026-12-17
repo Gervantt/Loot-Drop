@@ -8,6 +8,7 @@ import 'repositories/settings_repository.dart';
 import 'repositories/watchlist_repository.dart';
 import 'services/cheapshark_api.dart';
 import 'services/local_storage.dart';
+import 'services/secure_storage.dart';
 
 Future<void> main() async {
   // Plugins (SharedPreferences) need the binding before runApp.
@@ -15,7 +16,7 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   final storage = LocalStorage(prefs);
 
-  final settingsRepository = SettingsRepository(storage);
+  final settingsRepository = SettingsRepository(storage, SecureStorage());
   final watchlistRepository = WatchlistRepository(storage);
   final dealsRepository = DealsRepository(api: CheapSharkApi(http.Client()), storage: storage);
 
@@ -32,6 +33,7 @@ Future<void> main() async {
       settingsRepository: settingsRepository,
       initialIsDark: initialIsDark,
       initialWatchlist: initialWatchlist,
+      initialStoreId: settingsRepository.defaultStoreId,
     ),
   );
 }

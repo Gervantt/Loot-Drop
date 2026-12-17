@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../blocs/settings/settings_cubit.dart';
 import '../blocs/watchlist/watchlist_cubit.dart';
 import 'deals_screen.dart';
+import 'settings_screen.dart';
 import 'watchlist_screen.dart';
 
 /// Bottom-navigation shell with the three tabs: Deals, Watchlist, Settings.
@@ -25,7 +27,11 @@ class _HomeShellState extends State<HomeShell> {
     context.read<WatchlistCubit>().refreshPrices();
   }
 
-  void _select(int index) => setState(() => _index = index);
+  void _select(int index) {
+    // Callback → read. The cache may have grown since Settings was last open.
+    if (index == 2) context.read<SettingsCubit>().refreshCacheSize();
+    setState(() => _index = index);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +42,7 @@ class _HomeShellState extends State<HomeShell> {
     final tabs = [
       const DealsScreen(),
       WatchlistScreen(onBrowseDeals: () => _select(0)),
-      const SafeArea(child: Center(child: Text('Settings'))),
+      const SettingsScreen(),
     ];
 
     return Scaffold(

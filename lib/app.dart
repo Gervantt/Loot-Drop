@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'blocs/deals/deals_bloc.dart';
+import 'blocs/settings/settings_cubit.dart';
 import 'blocs/stores/stores_cubit.dart';
 import 'blocs/theme/theme_cubit.dart';
 import 'blocs/watchlist/watchlist_cubit.dart';
@@ -9,6 +10,7 @@ import 'core/app_info.dart';
 import 'core/routing/app_router.dart';
 import 'core/routing/app_routes.dart';
 import 'core/theme/app_theme.dart';
+import 'models/deal_filters.dart';
 import 'models/watch_item.dart';
 import 'repositories/deals_repository.dart';
 import 'repositories/settings_repository.dart';
@@ -27,6 +29,7 @@ class LootDropApp extends StatelessWidget {
     this.imageLoader = const ImageLoader(),
     this.initialIsDark = true,
     this.initialWatchlist = const [],
+    this.initialStoreId,
   });
 
   final DealsRepository dealsRepository;
@@ -35,6 +38,9 @@ class LootDropApp extends StatelessWidget {
   final ImageLoader imageLoader;
   final bool initialIsDark;
   final List<WatchItem> initialWatchlist;
+
+  /// Default store chosen in Settings (null = All stores).
+  final String? initialStoreId;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +59,12 @@ class LootDropApp extends StatelessWidget {
                 WatchlistCubit(watchlistRepository, dealsRepository, initialItems: initialWatchlist),
           ),
           BlocProvider(create: (_) => StoresCubit(dealsRepository)..load()),
-          BlocProvider(create: (_) => DealsBloc(dealsRepository)..add(const DealsStarted())),
+          BlocProvider(create: (_) => SettingsCubit(settingsRepository, dealsRepository)..load()),
+          BlocProvider(
+            create: (_) =>
+                DealsBloc(dealsRepository, initialFilters: DealFilters(storeId: initialStoreId))
+                  ..add(const DealsStarted()),
+          ),
         ],
         child: const _AppView(),
       ),

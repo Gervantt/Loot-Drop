@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lootdrop/app.dart';
 import 'package:lootdrop/repositories/deals_repository.dart';
@@ -6,6 +7,7 @@ import 'package:lootdrop/repositories/settings_repository.dart';
 import 'package:lootdrop/repositories/watchlist_repository.dart';
 import 'package:lootdrop/services/cheapshark_api.dart';
 import 'package:lootdrop/services/local_storage.dart';
+import 'package:lootdrop/services/secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_backend.dart';
@@ -28,11 +30,14 @@ Future<void> pumpLootDrop(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 
-  if (freshInstall) SharedPreferences.setMockInitialValues(prefs);
+  if (freshInstall) {
+    SharedPreferences.setMockInitialValues(prefs);
+    FlutterSecureStorage.setMockInitialValues({});
+  }
   SharedPreferences.resetStatic(); // forget the old instance, re-read "disk"
   final storage = LocalStorage(await SharedPreferences.getInstance());
 
-  final settingsRepository = SettingsRepository(storage);
+  final settingsRepository = SettingsRepository(storage, SecureStorage());
   final watchlistRepository = WatchlistRepository(storage);
   final dealsRepository = DealsRepository(
     api: CheapSharkApi(backend.client),
@@ -50,6 +55,7 @@ Future<void> pumpLootDrop(
       imageLoader: const FakeImageLoader(),
       initialIsDark: settingsRepository.savedIsDark ?? systemIsDark,
       initialWatchlist: watchlistRepository.load(),
+      initialStoreId: settingsRepository.defaultStoreId,
     ),
   );
   await tester.pumpAndSettle();
