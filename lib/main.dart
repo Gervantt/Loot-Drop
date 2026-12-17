@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'repositories/deals_repository.dart';
+import 'repositories/watchlist_repository.dart';
 import 'services/cheapshark_api.dart';
 import 'services/local_storage.dart';
 
@@ -15,5 +16,7 @@ Future<void> main() async {
 
   final dealsRepository = DealsRepository(api: CheapSharkApi(http.Client()), storage: storage);
 
-  runApp(LootDropApp(dealsRepository: dealsRepository));
+  final watchlistRepository = WatchlistRepository(storage);
+
+  runApp(LootDropApp(dealsRepository: dealsRepository, watchlistRepository: watchlistRepository));
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../models/deal.dart';
+import '../../models/watch_item.dart';
 import '../../screens/game_detail_screen.dart';
 import '../../screens/home_shell.dart';
 import 'app_routes.dart';
@@ -29,6 +30,19 @@ abstract final class AppRouter {
         fallbackImageUrl: deal.thumb,
         steamRatingText: deal.steamRatingText,
         metacriticScore: deal.metacriticScore,
+      ),
+    );
+  }
+
+  /// Opens the detail screen for a saved game.
+  static Future<void> openWatchItem(BuildContext context, WatchItem item) {
+    return Navigator.of(context).pushNamed(
+      AppRoutes.gameDetail,
+      arguments: GameDetailArgs(
+        gameID: item.gameID,
+        title: item.title,
+        imageUrl: item.imageUrl,
+        fallbackImageUrl: item.thumb,
       ),
     );
   }

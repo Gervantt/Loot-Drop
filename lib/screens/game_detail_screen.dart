@@ -4,10 +4,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../blocs/game_detail/game_detail_cubit.dart';
 import '../blocs/stores/stores_cubit.dart';
+import '../blocs/watchlist/watchlist_cubit.dart';
 import '../core/routing/app_routes.dart';
 import '../core/theme/app_tokens.dart';
 import '../core/theme/loot_theme.dart';
 import '../models/game_detail.dart';
+import '../models/watch_item.dart';
 import '../repositories/deals_repository.dart';
 import '../widgets/cheapest_ever_card.dart';
 import '../widgets/deal_card.dart';
@@ -42,37 +44,47 @@ class _GameDetailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final margin = AppSpace.screenMargin(context);
-    return Scaffold(
-      body: BlocBuilder<GameDetailCubit, GameDetailState>(
-        builder: (context, state) {
-          final detail = state is GameDetailLoaded ? state.detail : null;
-          return CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(
-                child: _Header(args: args, detail: detail),
-              ),
-              switch (state) {
-                GameDetailLoading() => FillRemainingSliver(
-                  child: _LoadingBody(title: args.title, margin: margin),
+    // Side effect, not UI: give a saved game its fresh price in the Watchlist.
+    return BlocListener<GameDetailCubit, GameDetailState>(
+      listener: (context, state) {
+        if (state is GameDetailLoaded) context.read<WatchlistCubit>().updateFromDetail(state.detail);
+      },
+      child: Scaffold(
+        floatingActionButton: BlocBuilder<GameDetailCubit, GameDetailState>(
+          builder: (context, state) =>
+              state is GameDetailLoaded ? _WatchlistFab(detail: state.detail) : const SizedBox.shrink(),
+        ),
+        body: BlocBuilder<GameDetailCubit, GameDetailState>(
+          builder: (context, state) {
+            final detail = state is GameDetailLoaded ? state.detail : null;
+            return CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: _Header(args: args, detail: detail),
                 ),
-                GameDetailError(:final message) => FillRemainingSliver(
-                  child: ErrorView(
-                    title: 'Couldn’t load prices',
-                    message: message,
-                    onRetry: () => context.read<GameDetailCubit>().retry(),
+                switch (state) {
+                  GameDetailLoading() => FillRemainingSliver(
+                    child: _LoadingBody(title: args.title, margin: margin),
                   ),
-                ),
-                GameDetailLoaded(:final detail) => SliverPadding(
-                  // Bottom padding keeps the last row clear of the FAB.
-                  padding: EdgeInsets.fromLTRB(margin, AppSpace.lg, margin, 112),
-                  sliver: SliverToBoxAdapter(
-                    child: _DetailBody(args: args, detail: detail),
+                  GameDetailError(:final message) => FillRemainingSliver(
+                    child: ErrorView(
+                      title: 'Couldn’t load prices',
+                      message: message,
+                      onRetry: () => context.read<GameDetailCubit>().retry(),
+                    ),
                   ),
-                ),
-              },
-            ],
-          );
-        },
+                  GameDetailLoaded(:final detail) => SliverPadding(
+                    // Bottom padding keeps the last row clear of the FAB.
+                    padding: EdgeInsets.fromLTRB(margin, AppSpace.lg, margin, 112),
+                    sliver: SliverToBoxAdapter(
+                      child: _DetailBody(args: args, detail: detail),
+                    ),
+                  ),
+                },
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -215,6 +227,37 @@ class _DetailBody extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// "Add to Watchlist" / "In Watchlist" button. Its look follows the cubit.
+class _WatchlistFab extends StatelessWidget {
+  const _WatchlistFab({required this.detail});
+
+  final GameDetail detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 200);
+    return BlocSelector<WatchlistCubit, WatchlistState, bool>(
+      selector: (state) => state.contains(detail.gameID),
+      builder: (context, saved) => FloatingActionButton.extended(
+        backgroundColor: saved ? scheme.primaryContainer : scheme.primary,
+        foregroundColor: saved ? scheme.onPrimaryContainer : scheme.onPrimary,
+        onPressed: () => context.read<WatchlistCubit>().toggle(WatchItem.fromDetail(detail)),
+        icon: AnimatedSwitcher(
+          duration: duration,
+          child: Icon(saved ? Icons.check : Icons.favorite_border, key: ValueKey(saved)),
+        ),
+        label: AnimatedSwitcher(
+          duration: duration,
+          child: Text(saved ? 'In Watchlist' : 'Add to Watchlist', key: ValueKey(saved)),
+        ),
+      ),
     );
   }
 }

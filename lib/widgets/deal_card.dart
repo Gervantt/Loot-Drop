@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../blocs/stores/stores_cubit.dart';
+import '../blocs/watchlist/watchlist_cubit.dart';
 import '../core/theme/app_tokens.dart';
+import '../core/theme/loot_theme.dart';
 import '../core/utils/formatters.dart';
 import '../models/deal.dart';
 import '../models/store.dart';
+import '../models/watch_item.dart';
 import 'game_image.dart';
 import 'game_meta.dart';
 import 'price_tag.dart';
@@ -39,6 +42,7 @@ class DealCard extends StatelessWidget {
                 ),
                 if (deal.savingsPercent > 0)
                   Positioned(left: 12, top: 12, child: LootTag(percent: deal.savingsPercent)),
+                Positioned(right: 6, top: 6, child: _HeartButton(deal: deal)),
               ],
             ),
             Padding(
@@ -111,6 +115,33 @@ class _MetaRow extends StatelessWidget {
         if (rating != null) RatingLabel(text: rating),
         if (deal.metacriticScore > 0) McChip(score: deal.metacriticScore),
       ],
+    );
+  }
+}
+
+/// Round heart on the image: outline when not saved, amber when saved.
+class _HeartButton extends StatelessWidget {
+  const _HeartButton({required this.deal});
+
+  final Deal deal;
+
+  @override
+  Widget build(BuildContext context) {
+    final loot = LootTheme.of(context);
+    // In build → BlocSelector: rebuilds only when THIS game's saved flag changes.
+    return BlocSelector<WatchlistCubit, WatchlistState, bool>(
+      selector: (state) => state.contains(deal.gameID),
+      builder: (context, saved) => Material(
+        color: loot.imageScrim,
+        shape: const CircleBorder(),
+        child: IconButton(
+          tooltip: saved ? 'Remove from Watchlist' : 'Add to Watchlist',
+          icon: Icon(saved ? Icons.favorite : Icons.favorite_border),
+          color: saved ? loot.lootTag : loot.onImageScrim,
+          // In a callback → context.read: no rebuild subscription.
+          onPressed: () => context.read<WatchlistCubit>().toggle(WatchItem.fromDeal(deal)),
+        ),
+      ),
     );
   }
 }
