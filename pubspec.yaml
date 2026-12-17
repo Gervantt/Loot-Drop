@@ -83,3 +83,24 @@ flutter:
       fonts:
         - asset: assets/fonts/SpaceGrotesk-Bold.ttf
           weight: 700
+
+# dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon_fullbleed.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#FFB13D"
+  adaptive_icon_foreground: "assets/icon/adaptive_foreground.png"
+  adaptive_icon_foreground_inset: 0 # the design's 432 px art already has the safe zone
+  adaptive_icon_monochrome: "assets/icon/adaptive_monochrome.png"
+
+# dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#FAF6F1"
+  color_dark: "#14110F"
+  image: assets/icon/splash_logo.png
+  android_12:
+    image: assets/icon/splash_logo.png
+    color: "#FAF6F1"
+    color_dark: "#14110F"
