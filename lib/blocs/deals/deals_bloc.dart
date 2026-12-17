@@ -1,5 +1,6 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:stream_transform/stream_transform.dart';
 
 import '../../core/network/api_exception.dart';
 import '../../models/deal.dart';
@@ -11,15 +12,34 @@ import 'deals_state.dart';
 export 'deals_event.dart';
 export 'deals_state.dart';
 
+/// Real-time search transformer:
+/// 1. `debounce`: wait until typing pauses for [duration] → one request for
+///    "halo" instead of four for "h", "ha", "hal", "halo".
+/// 2. `restartable`: if a newer query arrives while the previous request is
+///    still running, that handler is cancelled and its result never emitted.
+EventTransformer<E> debounceRestartable<E>(Duration duration) {
+  return (events, mapper) => restartable<E>().call(events.debounce(duration), mapper);
+}
+
 /// Feed logic: events in, states out. Talks only to [DealsRepository].
 class DealsBloc extends Bloc<DealsEvent, DealsState> {
-  DealsBloc(this._repository, {DealFilters initialFilters = const DealFilters(), this.clock = DateTime.now})
-    : super(DealsLoading(filters: initialFilters)) {
+  DealsBloc(
+    this._repository, {
+    DealFilters initialFilters = const DealFilters(),
+    Duration searchDebounce = const Duration(milliseconds: 400),
+    this.clock = DateTime.now,
+  }) : super(DealsLoading(filters: initialFilters)) {
     on<DealsStarted>((event, emit) => _loadFirstPage(emit, state.filters, showLoading: true));
     on<DealsRetryPressed>((event, emit) => _loadFirstPage(emit, state.filters, showLoading: true));
     on<DealsRefreshed>(_onRefreshed);
     // droppable(): while a page is loading, extra scroll events are ignored.
     on<DealsNextPageRequested>(_onNextPageRequested, transformer: droppable());
+    on<DealsQueryChanged>(_onQueryChanged, transformer: debounceRestartable(searchDebounce));
+    // restartable(): tapping chips quickly only keeps the last request.
+    on<DealsFilterChanged>(_onFilterChanged, transformer: restartable());
+    on<DealsFiltersReset>(
+      (event, emit) => _loadFirstPage(emit, DealFilters(sort: state.filters.sort), showLoading: true),
+    );
   }
 
   final DealsRepository _repository;
@@ -30,6 +50,23 @@ class DealsBloc extends Bloc<DealsEvent, DealsState> {
   /// Grows with every first-page request. A response whose id is no longer
   /// the latest is dropped, so an old slow request can't overwrite new results.
   int _requestId = 0;
+
+  Future<void> _onQueryChanged(DealsQueryChanged event, Emitter<DealsState> emit) async {
+    final query = event.query.trim();
+    if (query == state.filters.query) return; // e.g. only spaces were added
+    await _loadFirstPage(emit, state.filters.withQuery(query), showLoading: true);
+  }
+
+  Future<void> _onFilterChanged(DealsFilterChanged event, Emitter<DealsState> emit) async {
+    final filters = DealFilters(
+      storeId: event.storeId,
+      maxPrice: event.maxPrice,
+      sort: event.sort,
+      query: state.filters.query,
+    );
+    if (filters == state.filters) return;
+    await _loadFirstPage(emit, filters, showLoading: true);
+  }
 
   Future<void> _onRefreshed(DealsRefreshed event, Emitter<DealsState> emit) async {
     try {

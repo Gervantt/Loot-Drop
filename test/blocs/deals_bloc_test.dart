@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lootdrop/blocs/deals/deals_bloc.dart';
 import 'package:lootdrop/core/network/api_exception.dart';
+import 'package:lootdrop/models/deal.dart';
 import 'package:lootdrop/models/deal_filters.dart';
 import 'package:lootdrop/repositories/deals_repository.dart';
 import 'package:mocktail/mocktail.dart';
@@ -135,6 +138,90 @@ void main() {
       act: (bloc) => bloc.add(const DealsNextPageRequested()),
       expect: () => const <DealsState>[],
       verify: (_) => verifyNever(() => repository.fetchDeals(any(), page: any(named: 'page'))),
+    );
+  });
+
+  group('DealsBloc search and filters', () {
+    const halo = DealFilters(query: 'halo');
+
+    blocTest<DealsBloc, DealsState>(
+      'query debounce: fast typing emits once and sends ONE request',
+      setUp: () => when(() => repository.fetchDeals(any())).thenAnswer((_) async => page0),
+      build: build,
+      act: (bloc) => bloc
+        ..add(const DealsQueryChanged('h'))
+        ..add(const DealsQueryChanged('ha'))
+        ..add(const DealsQueryChanged('hal'))
+        ..add(const DealsQueryChanged('halo ')), // trimmed
+      wait: const Duration(milliseconds: 500), // > 400 ms debounce
+      expect: () => [
+        const DealsLoading(filters: halo),
+        DealsLoaded(filters: halo, deals: page0, hasMore: true, updatedAt: now),
+      ],
+      verify: (_) {
+        verify(() => repository.fetchDeals(halo)).called(1);
+        verifyNever(() => repository.fetchDeals(const DealFilters(query: 'h')));
+        verifyNever(() => repository.fetchDeals(const DealFilters(query: 'hal')));
+      },
+    );
+
+    blocTest<DealsBloc, DealsState>(
+      'restartable: a newer query cancels the slower older one',
+      setUp: () {
+        final slow = Completer<List<Deal>>();
+        when(() => repository.fetchDeals(const DealFilters(query: 'ha'))).thenAnswer((_) => slow.future);
+        when(() => repository.fetchDeals(halo)).thenAnswer((_) async {
+          slow.complete(page1); // the old answer arrives late…
+          return page0;
+        });
+      },
+      build: build,
+      act: (bloc) async {
+        bloc.add(const DealsQueryChanged('ha'));
+        await Future<void>.delayed(const Duration(milliseconds: 450));
+        bloc.add(const DealsQueryChanged('halo'));
+      },
+      wait: const Duration(milliseconds: 500),
+      // …but is never emitted: only "halo" results reach the UI.
+      expect: () => [
+        const DealsLoading(filters: DealFilters(query: 'ha')),
+        const DealsLoading(filters: halo),
+        DealsLoaded(filters: halo, deals: page0, hasMore: true, updatedAt: now),
+      ],
+    );
+
+    blocTest<DealsBloc, DealsState>(
+      'filter change keeps the query and reloads with the new filters',
+      setUp: () => when(() => repository.fetchDeals(any())).thenAnswer((_) async => page0),
+      build: build,
+      seed: () => DealsLoaded(filters: halo, deals: page0, hasMore: true, updatedAt: now),
+      act: (bloc) => bloc.add(const DealsFilterChanged(storeId: '1', maxPrice: 5, sort: DealSort.newest)),
+      expect: () {
+        const next = DealFilters(storeId: '1', maxPrice: 5, sort: DealSort.newest, query: 'halo');
+        return [
+          const DealsLoading(filters: next),
+          DealsLoaded(filters: next, deals: page0, hasMore: true, updatedAt: now),
+        ];
+      },
+    );
+
+    blocTest<DealsBloc, DealsState>(
+      'reset clears store, price and query but keeps the sort',
+      setUp: () => when(() => repository.fetchDeals(any())).thenAnswer((_) async => page0),
+      build: build,
+      seed: () => const DealsEmpty(
+        filters: DealFilters(storeId: '1', maxPrice: 5, sort: DealSort.lowestPrice, query: 'zzz'),
+      ),
+      act: (bloc) => bloc.add(const DealsFiltersReset()),
+      expect: () => [
+        const DealsLoading(filters: DealFilters(sort: DealSort.lowestPrice)),
+        DealsLoaded(
+          filters: const DealFilters(sort: DealSort.lowestPrice),
+          deals: page0,
+          hasMore: true,
+          updatedAt: now,
+        ),
+      ],
     );
   });
 }

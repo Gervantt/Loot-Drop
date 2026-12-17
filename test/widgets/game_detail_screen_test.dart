@@ -33,6 +33,8 @@ void main() {
     await pumpLootDrop(tester, backend);
     backend.online = false;
 
+    await tester.ensureVisible(find.text('Game 2'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Game 2'));
     await tester.pumpAndSettle();
     expect(find.byType(ErrorView), findsOneWidget);
