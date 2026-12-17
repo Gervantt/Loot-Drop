@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'repositories/deals_repository.dart';
+import 'repositories/settings_repository.dart';
 import 'repositories/watchlist_repository.dart';
 import 'services/cheapshark_api.dart';
 import 'services/local_storage.dart';
@@ -14,9 +15,23 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   final storage = LocalStorage(prefs);
 
+  final settingsRepository = SettingsRepository(storage);
+  final watchlistRepository = WatchlistRepository(storage);
   final dealsRepository = DealsRepository(api: CheapSharkApi(http.Client()), storage: storage);
 
-  final watchlistRepository = WatchlistRepository(storage);
+  // Read saved state BEFORE runApp and hand it to the cubits as their
+  // initial state → the first frame already has the right theme and badge.
+  final systemIsDark = WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
+  final initialIsDark = settingsRepository.savedIsDark ?? systemIsDark;
+  final initialWatchlist = watchlistRepository.load();
 
-  runApp(LootDropApp(dealsRepository: dealsRepository, watchlistRepository: watchlistRepository));
+  runApp(
+    LootDropApp(
+      dealsRepository: dealsRepository,
+      watchlistRepository: watchlistRepository,
+      settingsRepository: settingsRepository,
+      initialIsDark: initialIsDark,
+      initialWatchlist: initialWatchlist,
+    ),
+  );
 }

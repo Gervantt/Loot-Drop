@@ -11,6 +11,7 @@ import 'core/routing/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'models/watch_item.dart';
 import 'repositories/deals_repository.dart';
+import 'repositories/settings_repository.dart';
 import 'repositories/watchlist_repository.dart';
 import 'services/image_loader.dart';
 import 'widgets/watchlist_snackbar_listener.dart';
@@ -22,6 +23,7 @@ class LootDropApp extends StatelessWidget {
     super.key,
     required this.dealsRepository,
     required this.watchlistRepository,
+    required this.settingsRepository,
     this.imageLoader = const ImageLoader(),
     this.initialIsDark = true,
     this.initialWatchlist = const [],
@@ -29,6 +31,7 @@ class LootDropApp extends StatelessWidget {
 
   final DealsRepository dealsRepository;
   final WatchlistRepository watchlistRepository;
+  final SettingsRepository settingsRepository;
   final ImageLoader imageLoader;
   final bool initialIsDark;
   final List<WatchItem> initialWatchlist;
@@ -39,11 +42,12 @@ class LootDropApp extends StatelessWidget {
       providers: [
         RepositoryProvider.value(value: dealsRepository),
         RepositoryProvider.value(value: watchlistRepository),
+        RepositoryProvider.value(value: settingsRepository),
         RepositoryProvider.value(value: imageLoader),
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider(create: (_) => ThemeCubit(initialIsDark: initialIsDark)),
+          BlocProvider(create: (_) => ThemeCubit(settingsRepository, initialIsDark: initialIsDark)),
           BlocProvider(
             create: (_) =>
                 WatchlistCubit(watchlistRepository, dealsRepository, initialItems: initialWatchlist),

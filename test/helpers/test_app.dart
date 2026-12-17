@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lootdrop/app.dart';
 import 'package:lootdrop/repositories/deals_repository.dart';
+import 'package:lootdrop/repositories/settings_repository.dart';
 import 'package:lootdrop/repositories/watchlist_repository.dart';
 import 'package:lootdrop/services/cheapshark_api.dart';
 import 'package:lootdrop/services/local_storage.dart';
@@ -10,13 +11,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'fake_backend.dart';
 import 'fakes.dart';
 
-/// Builds the real app (real blocs + repositories) on top of [backend] and
-/// in-memory SharedPreferences, the same way main.dart does.
+/// Starts the real app (real blocs + repositories) on top of [backend] and
+/// in-memory SharedPreferences, reading saved state the same way main.dart
+/// does. With [freshInstall] false the values saved by a previous run are
+/// kept, which simulates killing and restarting the app.
 Future<void> pumpLootDrop(
   WidgetTester tester,
   FakeBackend backend, {
   Map<String, Object> prefs = const {},
-  bool isDark = true,
+  bool freshInstall = true,
+  bool systemIsDark = true,
   Size size = const Size(360, 800),
 }) async {
   // Phone-sized logical screen (1 px = 1 dp), like the design screenshots.
@@ -24,8 +28,12 @@ Future<void> pumpLootDrop(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 
-  SharedPreferences.setMockInitialValues(prefs);
+  if (freshInstall) SharedPreferences.setMockInitialValues(prefs);
+  SharedPreferences.resetStatic(); // forget the old instance, re-read "disk"
   final storage = LocalStorage(await SharedPreferences.getInstance());
+
+  final settingsRepository = SettingsRepository(storage);
+  final watchlistRepository = WatchlistRepository(storage);
   final dealsRepository = DealsRepository(
     api: CheapSharkApi(backend.client),
     storage: storage,
@@ -34,10 +42,14 @@ Future<void> pumpLootDrop(
 
   await tester.pumpWidget(
     LootDropApp(
+      // A new key = a brand-new widget tree, like a fresh process.
+      key: UniqueKey(),
       dealsRepository: dealsRepository,
-      watchlistRepository: WatchlistRepository(storage),
+      watchlistRepository: watchlistRepository,
+      settingsRepository: settingsRepository,
       imageLoader: const FakeImageLoader(),
-      initialIsDark: isDark,
+      initialIsDark: settingsRepository.savedIsDark ?? systemIsDark,
+      initialWatchlist: watchlistRepository.load(),
     ),
   );
   await tester.pumpAndSettle();
