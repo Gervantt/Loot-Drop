@@ -9,12 +9,17 @@ Built with **BLoC + Repository** (layered architecture), Material 3, light and d
 
 ## Screenshots
 
-| Deals | Detail | Watchlist | Settings |
-|---|---|---|---|
-| ![Deals](docs/screenshots/deals.png) | ![Detail](docs/screenshots/detail.png) | ![Watchlist](docs/screenshots/watchlist.png) | ![Settings](docs/screenshots/settings.png) |
-| ![Loading](docs/screenshots/loading.png) | ![Error](docs/screenshots/error.png) | ![Offline](docs/screenshots/offline.png) | ![Dark/Light](docs/screenshots/themes.png) |
+| Deals (dark) | Watchlist (dark) | Settings (dark) |
+|---|---|---|
+| ![Deals feed with store and price filters](docs/screenshots/deals_dark.png) | ![Watchlist with a price drop](docs/screenshots/watchlist_dark.png) | ![Settings](docs/screenshots/settings_dark.png) |
+| Feed with store and price filter chips, discount badge, rating and Metacritic score | A saved game that got cheaper shows "Price dropped"; the tab badge counts saved games | Theme toggle, default store, alert email (encrypted), cache size and clearing |
 
-*(Put emulator screenshots with these names into `docs/screenshots/`.)*
+| Search (light) | Game detail (light) | Default store (light) |
+|---|---|---|
+| ![Search results for "witcher"](docs/screenshots/search_light.png) | ![Game detail with store prices](docs/screenshots/detail_light.png) | ![Default store filter dialog](docs/screenshots/store_filter_light.png) |
+| Debounced search combined with the active filters | Hero image, cheapest ever price, all store prices with Open links, Watchlist button | The chosen store becomes the Deals filter on the next launch |
+
+*Screenshots taken on the iPhone simulator with live CheapShark data.*
 
 ## Features → rubric
 
