@@ -9,17 +9,19 @@ Built with **BLoC + Repository** (layered architecture), Material 3, light and d
 
 ## Screenshots
 
-| Deals (dark) | Watchlist (dark) | Settings (dark) |
-|---|---|---|
-| ![Deals feed with store and price filters](docs/screenshots/deals_dark.png) | ![Watchlist with a price drop](docs/screenshots/watchlist_dark.png) | ![Settings](docs/screenshots/settings_dark.png) |
-| Feed with store and price filter chips, discount badge, rating and Metacritic score | A saved game that got cheaper shows "Price dropped"; the tab badge counts saved games | Theme toggle, default store, alert email (encrypted), cache size and clearing |
+Release build running on an iPhone 15 with live CheapShark data.
 
-| Search (light) | Game detail (light) | Default store (light) |
-|---|---|---|
-| ![Search results for "witcher"](docs/screenshots/search_light.png) | ![Game detail with store prices](docs/screenshots/detail_light.png) | ![Default store filter dialog](docs/screenshots/store_filter_light.png) |
-| Debounced search combined with the active filters | Hero image, cheapest ever price, all store prices with Open links, Watchlist button | The chosen store becomes the Deals filter on the next launch |
+| | Deals | Game detail | Watchlist (empty) | Settings |
+|---|---|---|---|---|
+| **Dark** | ![Deals, dark](docs/screenshots/iphone_deals_dark.jpg) | ![Game detail, dark](docs/screenshots/iphone_detail_dark.jpg) | ![Empty watchlist, dark](docs/screenshots/iphone_watchlist_empty_dark.jpg) | ![Settings, dark](docs/screenshots/iphone_settings_dark.jpg) |
+| **Light** | ![Deals, light](docs/screenshots/iphone_deals_light.jpg) | ![Game detail, light](docs/screenshots/iphone_detail_light.jpg) | ![Empty watchlist, light](docs/screenshots/iphone_watchlist_empty_light.jpg) | ![Settings, light](docs/screenshots/iphone_settings_light.jpg) |
 
-*Screenshots taken on the iPhone simulator with live CheapShark data.*
+More states (iPhone simulator):
+
+| Watchlist with a price drop | Search | Default store |
+|---|---|---|
+| ![Watchlist with a price drop](docs/screenshots/watchlist_dark.png) | ![Search results for "witcher"](docs/screenshots/search_light.png) | ![Default store filter dialog](docs/screenshots/store_filter_light.png) |
+| A saved game that got cheaper shows "Price dropped"; the tab badge counts saved games | Debounced search combined with the store and price filters | The chosen store becomes the Deals filter on the next launch |
 
 ## Features → rubric
 
